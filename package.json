@@ -1,14 +1,21 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST do Be The Hero para ONGs cadastrarem e gerenciarem incidentes.",
   "main": "index.js",
   "scripts": {
     "test": "cross-env NODE_ENV=test jest",
     "start": "node src/server.js",
     "monitor": "nodemon src/server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "nodejs",
+    "express",
+    "knex",
+    "sqlite",
+    "jest",
+    "celebrate"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
