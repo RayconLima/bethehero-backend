@@ -8,7 +8,15 @@ const ProfileController = require("./controllers/ProfileController");
 
 const routes = express.Router();
 
-routes.post("/sessions", SessionController.create);
+routes.post(
+  "/sessions",
+  celebrate({
+    [Segments.BODY]: Joi.object({
+      id: Joi.string().required()
+    })
+  }),
+  SessionController.create
+);
 
 routes.get(
   "/profile",
@@ -52,14 +60,30 @@ routes.get(
   IncidentController.index
 );
 
-routes.post("/incidents", IncidentController.store);
+routes.post(
+  "/incidents",
+  celebrate({
+    [Segments.BODY]: Joi.object({
+      title: Joi.string().required(),
+      descriptions: Joi.string().required(),
+      value: Joi.number().required()
+    }),
+    [Segments.HEADERS]: Joi.object({
+      authorization: Joi.string().required()
+    }).unknown()
+  }),
+  IncidentController.store
+);
 
 routes.delete(
   "/incidents/:id",
   celebrate({
     [Segments.PARAMS]: Joi.object().keys({
       id: Joi.number().required()
-    })
+    }),
+    [Segments.HEADERS]: Joi.object({
+      authorization: Joi.string().required()
+    }).unknown()
   }),
   IncidentController.delete
 );
