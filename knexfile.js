@@ -1,5 +1,13 @@
 // Update with your config settings.
 
+const postgresConnection = {
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 5432),
+  database: process.env.DB_NAME,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD
+};
+
 module.exports = {
   development: {
     client: "sqlite3",
@@ -25,32 +33,26 @@ module.exports = {
 
   staging: {
     client: "postgresql",
-    connection: {
-      database: "my_db",
-      user: "username",
-      password: "password"
-    },
+    connection: postgresConnection,
     pool: {
       min: 2,
       max: 10
     },
     migrations: {
+      directory: "./src/app/database/migrations",
       tableName: "knex_migrations"
     }
   },
 
   production: {
     client: "postgresql",
-    connection: {
-      database: "my_db",
-      user: "username",
-      password: "password"
-    },
+    connection: postgresConnection,
     pool: {
       min: 2,
       max: 10
     },
     migrations: {
+      directory: "./src/app/database/migrations",
       tableName: "knex_migrations"
     }
   }

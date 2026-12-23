@@ -28,14 +28,14 @@ module.exports = {
         const { title, descriptions, value } = request.body;
         const ong_id = request.headers.authorization;
 
-        const [id] = await connection('incidents').insert({
+        const [incident] = await connection('incidents').insert({
             title,
             descriptions,
             value,
             ong_id
-        });
+        }, ['id']);
 
-        return response.json({ id });
+        return response.json({ id: incident.id });
         
     },
 

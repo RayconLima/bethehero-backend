@@ -15,8 +15,8 @@ API REST do projeto Be The Hero. Responsável por persistir ONGs e casos, valida
 - Node.js
 - Express
 - Knex.js
-- SQLite para desenvolvimento e testes
-- Knex inclui configurações de exemplo para PostgreSQL em staging e produção; a aplicação atualmente seleciona SQLite fora do ambiente de teste
+- SQLite para desenvolvimento local e testes
+- PostgreSQL e Redis via Docker Compose
 - Celebrate/Joi para validação
 - Jest e Supertest para testes
 
@@ -37,6 +37,35 @@ src/
 
 ## Instalação e execução
 
+### Com Docker (PostgreSQL e Redis)
+
+Requer Docker Engine e Docker Compose:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+O arquivo `.env.example` contém valores de exemplo para desenvolvimento local; copie-o para `.env` e ajuste as portas ou credenciais se necessário. O `.env` é ignorado pelo Git, portanto não coloque credenciais de produção nele nem o versione.
+
+O Compose inicia a API em `http://localhost:3333`, PostgreSQL na porta `5432` e Redis na porta `6379`. As migrations do PostgreSQL são aplicadas automaticamente antes da API iniciar. Os dados dos dois serviços são persistidos em volumes Docker. As credenciais do exemplo são somente para desenvolvimento local; em produção, use credenciais fortes e não exponha as portas do banco ou do Redis publicamente.
+
+O Redis fica acessível à API pelo endereço `redis://redis:6379` (variável `REDIS_URL`); a aplicação ainda não implementa operações de cache.
+
+Para encerrar os serviços:
+
+```bash
+docker compose down
+```
+
+Para também apagar os dados persistidos:
+
+```bash
+docker compose down -v
+```
+
+### Execução local sem Docker
+
 ```bash
 cd bethehero-backend
 npm install
@@ -44,7 +73,7 @@ npx knex migrate:latest
 npm start
 ```
 
-A API inicia em `http://localhost:3333` por padrão. Para usar outra porta:
+A execução local continua usando SQLite. A API inicia em `http://localhost:3333` por padrão. Para usar outra porta:
 
 ```bash
 PORT=4000 npm start
@@ -116,7 +145,8 @@ Content-Type: application/json
 ## Decisões técnicas
 
 - CORS está habilitado para consumo pelas aplicações web e mobile.
-- SQLite é usado no desenvolvimento para simplificar a instalação.
+- SQLite é usado no desenvolvimento local e nos testes para simplificar a instalação.
+- O Compose usa PostgreSQL na API e oferece Redis para futura integração.
 - O ID da ONG funciona como credencial nesta versão e é enviado pelo header `Authorization`.
 - Exclusão de casos verifica se o `Authorization` corresponde ao `ong_id` do caso.
 - A listagem pública é paginada em lotes de cinco casos e informa o total pelo header `X-Total-Count`.
@@ -137,4 +167,4 @@ Antes de iniciar o serviço, aplique as migrations:
 npx knex migrate:latest
 ```
 
-O workflow do GitHub Actions executa `npm test` em pushes e pull requests para `develop`; ele não publica uma versão automaticamente. Apesar de o `knexfile.js` conter exemplos PostgreSQL para staging e produção, a conexão usada pela aplicação atualmente seleciona SQLite em todo ambiente que não seja teste. Configure uma conexão de produção persistente antes de hospedar a API.
+O workflow do GitHub Actions executa `npm test` em pushes e pull requests para `develop`; ele não publica uma versão automaticamente. Em staging e produção, configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` para apontar a aplicação ao PostgreSQL.

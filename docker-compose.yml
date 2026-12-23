@@ -1,0 +1,62 @@
+services:
+  app:
+    build: .
+    command: sh -c "npx knex migrate:latest --env production && npm start"
+    ports:
+      - "${PORT:-3333}:3333"
+    environment:
+      NODE_ENV: production
+      PORT: 3333
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-bethehero}
+      DB_USER: ${DB_USER:-bethehero}
+      DB_PASSWORD: ${DB_PASSWORD:-bethehero}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bethehero
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-bethehero}
+      POSTGRES_USER: ${DB_USER:-bethehero}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bethehero}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-bethehero} -d ${DB_NAME:-bethehero}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bethehero
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - bethehero
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  bethehero:
+    driver: bridge
