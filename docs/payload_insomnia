@@ -1,0 +1,217 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: bethehero
+meta:
+  id: wrk_88ed4b7237bc47fd8f83c7c9580bc6a6
+  created: 1798055344157
+  modified: 1798055344157
+  description: ""
+collection:
+  - url: http://localhost:3333/sessions
+    name: login
+    meta:
+      id: req_6e132c53965548f3a3fb2ae51bf45e18
+      created: 1798055384763
+      modified: 1798060307835
+      isPrivate: false
+      description: ""
+      sortKey: -1798056098432
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "id": "ba688596"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3333/profile
+    name: profile
+    meta:
+      id: req_024a679ef43349eb98373fc271a96ef5
+      created: 1798059134216
+      modified: 1798060670963
+      isPrivate: false
+      description: ""
+      sortKey: -1798056098382
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.3.0
+      - name: authorization
+        value: a6bf7e94
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - name: Ongs
+    meta:
+      id: fld_3847d79e0306471a8e30a45c8c8cd8ca
+      created: 1798056098332
+      modified: 1798060665900
+      sortKey: -1798056098332
+      description: ""
+    children:
+      - url: http://localhost:3333/ongs
+        name: Store
+        meta:
+          id: req_03c761e8c2fe4751899ddd0ac28f7987
+          created: 1798056101620
+          modified: 1798060297444
+          isPrivate: false
+          description: ""
+          sortKey: -1798056101620
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Ong Aonimo",
+              "email": "anonimo@ong.org",
+              "whatsapp": "92991234567",
+              "city": "Manaus",
+              "uf": "AM"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3333/ongs
+        name: index
+        meta:
+          id: req_23721f39b4044ef1856cce71176f55ef
+          created: 1798059618059
+          modified: 1798059674390
+          isPrivate: false
+          description: ""
+          sortKey: -1798059618059
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.0
+          - name: authorization
+            value: a6bf7e94
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Incidents
+    meta:
+      id: fld_2f2e2e9573994965a97d4adee71e757c
+      created: 1798057499899
+      modified: 1798060667109
+      sortKey: -1790498988637.75
+      description: ""
+    children:
+      - url: http://localhost:3333/incidents
+        name: store
+        meta:
+          id: req_c072e651cfc44d26b9db18eb542c851c
+          created: 1798057499905
+          modified: 1798059850274
+          isPrivate: false
+          description: ""
+          sortKey: -1798056101620
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Castração de animais",
+              "descriptions": "Campanha para castrar animais resgatados.",
+              "value": 120.50
+            }
+        parameters:
+          - name: Authorization
+            value: a6bf7e94
+            description: ""
+            disabled: false
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.0
+          - name: authorization
+            value: a6bf7e94
+        authentication:
+          type: bearer
+          disabled: true
+          token: a6bf7e94
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3333/incidents
+        name: index
+        meta:
+          id: req_e822caf8a4f04df9a9a32f6a870f6707
+          created: 1798059695851
+          modified: 1798059719308
+          isPrivate: false
+          description: ""
+          sortKey: -1798059695851
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.0
+          - name: authorization
+            value: a6bf7e94
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_5ad3c456ce27387a420131dc31f17982a349ae34
+    created: 1798055344198
+    modified: 1798055344198
+environments:
+  name: Base Environment
+  meta:
+    id: env_5ad3c456ce27387a420131dc31f17982a349ae34
+    created: 1798055344167
+    modified: 1798055344167
+    isPrivate: false

@@ -1,5 +1,7 @@
 # Be The Hero - Backend
 
+![Logo Be The Hero](images/logo.svg)
+
 API REST do projeto Be The Hero. Responsável por persistir ONGs e casos, validar entradas e autorizar operações administrativas de cada ONG.
 
 ## Objetivos
@@ -128,6 +130,14 @@ O ambiente de teste usa `src/app/database/test.sqlite`. Antes de cada teste de O
 | `POST` | `/incidents` | Cadastra um caso para a ONG informada no header |
 | `DELETE` | `/incidents/:id` | Remove um caso do proprietário informado no header |
 
+### Testando com Insomnia
+
+Importe a coleção [payload_insomnia](docs/payload_insomnia) no Insomnia usando **Import > From File**. Com a API em execução, as requisições usam `http://localhost:3333`.
+
+Comece por `Ongs > Store` para cadastrar uma ONG. Depois, use o ID retornado para substituir os IDs de exemplo nas requisições `login`, `profile` e nas requisições de incidentes que enviam o header `Authorization`.
+
+![Coleção e resposta da API no Insomnia](images/insomnia_rest_api.png)
+
 Exemplo de criação de caso:
 
 ```http
@@ -150,7 +160,7 @@ Content-Type: application/json
 - O ID da ONG funciona como credencial nesta versão e é enviado pelo header `Authorization`.
 - Exclusão de casos verifica se o `Authorization` corresponde ao `ong_id` do caso.
 - A listagem pública é paginada em lotes de cinco casos e informa o total pelo header `X-Total-Count`.
-- Rotas de ONG possuem validação de corpo e headers; erro de validação é tratado pelo Celebrate.
+- Rotas com Celebrate validam corpo, query, parâmetros e headers; erros retornam HTTP 400 com mensagem específica em `message` e detalhes por segmento em `validation`.
 - A API não implementa senha, JWT, expiração de sessão ou controle de roles.
 
 ## Deploy
